@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #0b1f3a;
+  --brand-navy-dark: #071529;
+  --brand-navy-soft: #132f54;
+  --brand-teal: #0d7a7e;
+  --brand-teal-hover: #0a6266;
+  --brand-teal-tint: #ecf6f6;
+  --surface-white: #ffffff;
+  --surface-soft: #f5f8fa;
+  --border-subtle: #dfe7ee;
+  --ink-body: #334155;
+  --ink-muted: #5a6b7f;
+  --header-height: 4.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink-body);
+    background-color: var(--surface-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-teal);
+    outline-offset: 2px;
+  }
+}
+
+/* State-aware sticky header using Scroll State Queries + .is-stuck fallback */
+.sticky-header-container {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+.site-header-surface {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(223, 231, 238, 0.75);
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-header-surface {
+    backdrop-filter: blur(12px);
+  }
+}
+
+@container site-header scroll-state(stuck: top) {
+  .site-header-surface {
+    background-color: rgba(255, 255, 255, 0.99);
+    border-bottom-color: rgba(11, 31, 58, 0.12);
+    box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.16);
+  }
+}
+
+.sticky-header-container.is-stuck .site-header-surface {
+  background-color: rgba(255, 255, 255, 0.99);
+  border-bottom-color: rgba(11, 31, 58, 0.12);
+  box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.16);
+}
+
+/* Native CSS Scrollspy with IntersectionObserver fallback */
+.scrollspy-nav {
+  scroll-target-group: auto;
+}
+
+.scrollspy-nav a:is(:target-current, .target-current) {
+  color: var(--brand-teal);
+  font-weight: 600;
+}
+
+.scrollspy-nav a:is(:target-current, .target-current)::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Native Popover mobile menu styling & smooth entry/exit */
+.mobile-menu-trigger {
+  anchor-name: --mobile-menu-btn;
+}
+
+.mobile-nav-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.95rem;
+  inset-block-start: calc(anchor(--mobile-menu-btn bottom) + 0.5rem);
+  inset-inline-end: 1rem;
+  inline-size: min(90dvw, 22rem);
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0;
+  overflow: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--border-subtle);
+  background-color: #ffffff;
+  box-shadow: 0 22px 48px -14px rgba(11, 31, 58, 0.22);
+}
+
+.mobile-nav-popover::backdrop {
+  background-color: rgba(7, 21, 41, 0.34);
+  backdrop-filter: blur(2px);
+}
+
+@supports not selector(:popover-open) {
+  .mobile-nav-popover:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.mobile-nav-popover:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-popover {
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition: opacity 180ms ease, translate 180ms ease, display 180ms ease, overlay 180ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+/* Subtle section reveal & card hover elevation */
+.premium-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -18px rgba(11, 31, 58, 0.16);
+  border-color: rgba(13, 122, 126, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-card:hover {
+    transform: none;
+  }
+}
+
+/* Subtle architectural dot pattern for dark trust band */
+.bg-navy-grid {
+  background-color: var(--brand-navy);
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(13, 122, 126, 0.22), transparent 46%),
+    radial-gradient(circle at 14% 88%, rgba(255, 255, 255, 0.05), transparent 40%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+}
+
+/* Crisp custom favicon helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
