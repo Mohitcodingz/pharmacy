@@ -138,8 +138,8 @@ export interface PharmacyConfig {
 export const pharmacyConfig: PharmacyConfig = {
   isDemoMode: false,
 
-  businessName: 'Maa Jhandewali pharmacy',
-  shortName: 'Maa Jhandewali',
+  businessName: 'Ganpati medicos',
+  shortName: 'Ganpati medicos',
   tagline: 'Your Health, Our Priority.',
   establishedNote: 'Independent Neighbourhood Pharmacy',
   footerDescription:
