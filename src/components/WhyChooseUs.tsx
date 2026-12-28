@@ -44,7 +44,7 @@ export function WhyChooseUs() {
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/5 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.45)]">
               <img
                 src={interiorImage}
-                alt="Clean modern interior aisle and dispensing counter at Aarogya Medical Store"
+                alt="Clean modern interior aisle and dispensing counter at Maa Jhandewali pharmacy"
                 width={1280}
                 height={720}
                 loading="lazy"

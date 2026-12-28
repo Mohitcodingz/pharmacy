@@ -324,7 +324,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-1',
       name: 'Rajesh Sharma',
-      area: 'Sector 15, Faridabad (Demo)',
+      area: 'Mangolpuri',
       rating: 5,
       quote:
         'A very neat and well-maintained medical store. The staff listens patiently and explains everything politely whenever I stop by for my parents’ healthcare essentials.',
@@ -332,7 +332,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-2',
       name: 'Meenakshi Gupta',
-      area: 'NIT Faridabad (Demo)',
+      area: 'Mangolpuri',
       rating: 5,
       quote:
         'Convenient location and courteous service every time. Being able to check store timings and ask a quick question on WhatsApp before visiting saves so much time.',
@@ -340,7 +340,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-3',
       name: 'Vikramjit Singh',
-      area: 'Sector 21, Faridabad (Demo)',
+      area: 'Sultanpuri',
       rating: 5,
       quote:
         'Clean counters, calm atmosphere, and genuinely helpful counter assistance. It feels refreshing to visit an organized neighbourhood pharmacy that treats customers with respect.',
