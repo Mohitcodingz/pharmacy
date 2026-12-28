@@ -64,7 +64,7 @@ export function Hero() {
                   Location
                 </dt>
                 <dd className="mt-1 font-display text-sm font-bold text-[#0B1F3A] sm:text-[0.95rem]">
-                  Mangolpuri
+                  Rohini
                 </dd>
               </div>
               <div>

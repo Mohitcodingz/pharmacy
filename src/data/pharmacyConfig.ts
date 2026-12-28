@@ -143,7 +143,7 @@ export const pharmacyConfig: PharmacyConfig = {
   tagline: 'Your Health, Our Priority.',
   establishedNote: 'Independent Neighbourhood Pharmacy',
   footerDescription:
-    'A clean, trustworthy independent pharmacy committed to everyday healthcare essentials, courteous guidance, and convenient local assistance for families in Mangolpuri.',
+    'A clean, trustworthy independent pharmacy committed to everyday healthcare essentials, courteous guidance, and convenient local assistance for families in Rohini.',
 
   // Leave blank to avoid fake URLs. After deployment, set your real domain here
   // or let the QR section auto-read the live public origin when hosted online.
@@ -157,13 +157,13 @@ export const pharmacyConfig: PharmacyConfig = {
     tealTint: '#ECF6F6',
   },
 
-  locationShort: 'Mangolpuri, New Delhi, India',
-  address: 'Shop No, 1269 & 1270, Block L, Mangolpuri, New Delhi, Delhi, 110083',
+  locationShort: 'Rohini, New Delhi, India',
+  address: 'Shop No, 1269 & 1270, Block L, Rohini, New Delhi, Delhi, 110083',
   phoneDisplay: '088002 53696',
   phoneHref: '+918800253696',
   whatsappNumber: '918800253696',
   whatsappPrefill:
-    'Hello Maa Jhandewali pharmacy, I would like to enquire about pharmacy hours and healthcare essentials.',
+    'Hello Ganpati medicos	, I would like to enquire about pharmacy hours and healthcare essentials.',
   email: 'info@aarogyamedical.example',
 
   hours: [
@@ -182,28 +182,28 @@ export const pharmacyConfig: PharmacyConfig = {
 
   maps: {
     embedUrl:
-      'https://maps.google.com/maps?q=Shop%20No%201269%20%26%201270%2C%20Block%20L%2C%20Mangolpuri%2C%20New%20Delhi%2C%20Delhi%20110083&t=&z=15&ie=UTF8&iwloc=&output=embed',
-    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Shop%20No%201269%20%26%201270%2C%20Block%20L%2C%20Mangolpuri%2C%20New%20Delhi%2C%20Delhi%20110083',
-    label: 'Mangolpuri, New Delhi',
+      'https://maps.google.com/maps?q=Shop%20No%201269%20%26%201270%2C%20Block%20L%2C%20Rohini%2C%20New%20Delhi%2C%20Delhi%20110083&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Shop%20No%201269%20%26%201270%2C%20Block%20L%2C%20Rohini%2C%20New%20Delhi%2C%20Delhi%20110083',
+    label: 'Rohini, New Delhi',
   },
 
   hero: {
-    eyebrow: 'Neighbourhood Pharmacy • Mangolpuri',
+    eyebrow: 'Neighbourhood Pharmacy • Rohini',
     heading: 'Your Trusted Neighbourhood Pharmacy',
     description:
       'Your health deserves the best care. Discover quality healthcare essentials, friendly assistance and convenient pharmacy services for your entire family.',
     primaryCta: 'Contact Our Pharmacy',
     secondaryCta: 'WhatsApp Us',
     imageAlt:
-      'Friendly Indian pharmacist standing at the clean modern counter of Maa Jhandewali pharmacy',
+      'Friendly Indian pharmacist standing at the clean modern counter of Ganpati medicos	',
   },
 
   about: {
     eyebrow: 'About Our Pharmacy',
     heading: 'Your Health Is Our Priority',
     paragraphs: [
-      'Maa Jhandewali pharmacy is presented here as a welcoming, neighbourhood medical store built around dependable care and human connection. Unlike impersonal online platforms, a local pharmacy knows its community, listens patiently, and offers approachable day-to-day support.',
-      'From everyday healthcare essentials and wellness supplements to personal care staples and home monitoring devices, our clean, well-organized store environment is designed to make every visit calm, clear, and convenient for families across Mangolpuri.',
+      'Ganpati medicos	 is presented here as a welcoming, neighbourhood medical store built around dependable care and human connection. Unlike impersonal online platforms, a local pharmacy knows its community, listens patiently, and offers approachable day-to-day support.',
+      'From everyday healthcare essentials and wellness supplements to personal care staples and home monitoring devices, our clean, well-organized store environment is designed to make every visit calm, clear, and convenient for families across Rohini.',
     ],
     highlights: [
       {
@@ -220,7 +220,7 @@ export const pharmacyConfig: PharmacyConfig = {
       },
     ],
     imageAlt:
-      'Pharmacist warmly assisting a customer across the clean consultation counter of Maa Jhandewali pharmacy',
+      'Pharmacist warmly assisting a customer across the clean consultation counter of Ganpati medicos	',
   },
 
   servicesHeading: 'Healthcare Services You Can Trust',
@@ -286,7 +286,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'convenient-location',
       title: 'Convenient Location',
-      description: 'Easy neighbourhood access in Mangolpuri with straightforward directions on Google Maps.',
+      description: 'Easy neighbourhood access in Rohini with straightforward directions on Google Maps.',
       icon: 'map-pin',
     },
     {
@@ -324,7 +324,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-1',
       name: 'Rajesh Sharma',
-      area: 'Mangolpuri',
+      area: 'Rohini',
       rating: 5,
       quote:
         'A very neat and well-maintained medical store. The staff listens patiently and explains everything politely whenever I stop by for my parents’ healthcare essentials.',
@@ -332,7 +332,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-2',
       name: 'Meenakshi Gupta',
-      area: 'Mangolpuri',
+      area: 'Rohini',
       rating: 5,
       quote:
         'Convenient location and courteous service every time. Being able to check store timings and ask a quick question on WhatsApp before visiting saves so much time.',
