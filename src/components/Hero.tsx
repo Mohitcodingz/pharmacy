@@ -64,7 +64,7 @@ export function Hero() {
                   Location
                 </dt>
                 <dd className="mt-1 font-display text-sm font-bold text-[#0B1F3A] sm:text-[0.95rem]">
-                  Rohini
+                  {pharmacyConfig.areaName}
                 </dd>
               </div>
               <div>
@@ -113,9 +113,11 @@ export function Hero() {
                   Store Timings
                 </p>
                 <p className="truncate font-display text-sm font-bold text-[#0B1F3A]">
-                  Mon–Sat: 8:30 AM – 9:30 PM
+                  Mon–Sat: {pharmacyConfig.hours[0].time}
                 </p>
-                <p className="text-xs text-[#5A6B7F]">Sunday: 9:30 AM – 7:00 PM</p>
+                <p className="text-xs text-[#5A6B7F]">
+                  {pharmacyConfig.hours[1].days}: {pharmacyConfig.hours[1].time}
+                </p>
               </div>
             </div>
           </div>

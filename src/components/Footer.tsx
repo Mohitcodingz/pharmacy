@@ -113,22 +113,26 @@ export function Footer() {
                   {pharmacyConfig.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
-                <a
-                  href={getEmailUrl()}
-                  className="break-all text-slate-300 transition-colors hover:text-teal-300"
-                >
-                  {pharmacyConfig.email}
-                </a>
-              </li>
+              {pharmacyConfig.email && (
+                <li className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+                  <a
+                    href={getEmailUrl()}
+                    className="break-all text-slate-300 transition-colors hover:text-teal-300"
+                  >
+                    {pharmacyConfig.email}
+                  </a>
+                </li>
+              )}
             </ul>
 
-            <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-xs leading-relaxed text-slate-400">
-              <strong className="font-semibold text-teal-200">Demo Notice:</strong> All business
-              details, testimonials, licence placeholders, and pharmacist fields shown on this site
-              are fictional and intended strictly for demonstration purposes.
-            </div>
+            {pharmacyConfig.isDemoMode && (
+              <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-xs leading-relaxed text-slate-400">
+                <strong className="font-semibold text-teal-200">Demo Notice:</strong> All business
+                details, testimonials, licence placeholders, and pharmacist fields shown on this site
+                are fictional and intended strictly for demonstration purposes.
+              </div>
+            )}
           </div>
         </div>
 
@@ -136,7 +140,10 @@ export function Footer() {
           <p>
             © {year} {pharmacyConfig.businessName}. All rights reserved.
           </p>
-          <p>{pharmacyConfig.establishedNote} • Demo Template</p>
+          <p>
+            {pharmacyConfig.establishedNote}
+            {pharmacyConfig.isDemoMode ? ' • Demo Template' : ''}
+          </p>
         </div>
       </div>
     </footer>

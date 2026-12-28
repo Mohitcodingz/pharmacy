@@ -122,13 +122,15 @@ export function Header() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <a
-              href={getEmailUrl()}
-              className="hidden items-center gap-1.5 text-white/85 transition-colors hover:text-teal-200 md:inline-flex"
-            >
-              <Mail className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
-              <span>{pharmacyConfig.email}</span>
-            </a>
+            {pharmacyConfig.email && (
+              <a
+                href={getEmailUrl()}
+                className="hidden items-center gap-1.5 text-white/85 transition-colors hover:text-teal-200 md:inline-flex"
+              >
+                <Mail className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
+                <span>{pharmacyConfig.email}</span>
+              </a>
+            )}
             {pharmacyConfig.isDemoMode && (
               <span className="inline-flex items-center rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-teal-100 ring-1 ring-inset ring-teal-400/35">
                 Demo Template

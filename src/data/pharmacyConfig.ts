@@ -1,13 +1,26 @@
+import businessData from './business.json';
+
 /**
- * Central Pharmacy Configuration
+ * Business Identity Source
  * -------------------------------------------------------------
- * Edit this single file to customize the website for any
- * independent pharmacy or medical store client.
+ * To update the pharmacy's Name, Phone Number, or Address across
+ * the ENTIRE website (header, hero, about, services, maps, call &
+ * WhatsApp buttons, footer, and browser tab title), edit ONLY:
  *
- * NOTE: All business details, testimonials, licence fields, and
- * pharmacist details below are fictional demo placeholders.
- * Replace them with verified details before publishing live.
+ *   src/data/business.json
+ *
+ * Everything below automatically derives from that single file.
  */
+
+export interface BusinessJson {
+  name: string;
+  phone: string;
+  address: string;
+  /** Optional fields — add to business.json if you ever want to override them */
+  email?: string;
+  tagline?: string;
+  websiteUrl?: string;
+}
 
 export interface ServiceItem {
   id: string;
@@ -37,24 +50,15 @@ export interface HoursRow {
 }
 
 export interface PharmacyConfig {
-  /** Flag to show subtle demo notices so fictional data is never mistaken for real credentials. */
   isDemoMode: boolean;
 
-  /** Core brand identity */
   businessName: string;
   shortName: string;
   tagline: string;
   establishedNote: string;
   footerDescription: string;
-
-  /**
-   * Optional deployed website URL (e.g. "https://yourpharmacy.in").
-   * Leave empty while running locally — the QR code card will automatically
-   * detect the live public URL after deployment (never generates a fake URL).
-   */
   websiteUrl: string;
 
-  /** Theme colors (mirrored into CSS custom properties at runtime) */
   theme: {
     navy: string;
     navyDark: string;
@@ -63,20 +67,18 @@ export interface PharmacyConfig {
     tealTint: string;
   };
 
-  /** Contact details */
+  areaName: string;
   locationShort: string;
   address: string;
   phoneDisplay: string;
   phoneHref: string;
-  whatsappNumber: string; // Digits only with country code, no "+" or spaces
+  whatsappNumber: string;
   whatsappPrefill: string;
   email: string;
 
-  /** Opening hours */
   hours: HoursRow[];
   hoursSummary: string;
 
-  /** Regulatory & pharmacist placeholder fields (never invent real licence numbers) */
   regulatoryInfo: {
     drugLicenceNumber: string;
     drugLicenceNote: string;
@@ -85,14 +87,12 @@ export interface PharmacyConfig {
     pharmacistNote: string;
   };
 
-  /** Google Maps embed URL & external directions URL */
   maps: {
     embedUrl: string;
     directionsUrl: string;
     label: string;
   };
 
-  /** Hero copy */
   hero: {
     eyebrow: string;
     heading: string;
@@ -102,7 +102,6 @@ export interface PharmacyConfig {
     imageAlt: string;
   };
 
-  /** About Us copy */
   about: {
     eyebrow: string;
     heading: string;
@@ -111,43 +110,105 @@ export interface PharmacyConfig {
     imageAlt: string;
   };
 
-  /** Informational service categories */
   servicesHeading: string;
   servicesSubheading: string;
   servicesNote: string;
   services: ServiceItem[];
 
-  /** Why Choose Us section */
   whyChooseUsHeading: string;
   whyChooseUsSubheading: string;
+  whyChooseUsImageAlt: string;
   whyChooseUs: WhyChooseUsItem[];
 
-  /** Sample testimonials */
   testimonialsHeading: string;
   testimonialsSubheading: string;
   testimonialsNote: string;
   testimonials: TestimonialItem[];
 
-  /** Navigation links */
   navLinks: { label: string; href: string }[];
-
-  /** Social media placeholders (replace with real profile URLs before going live) */
   socialLinks: { label: string; platform: 'facebook' | 'instagram' | 'linkedin'; url: string }[];
 }
+
+function normalizePhone(rawPhone: string): { display: string; href: string; whatsapp: string } {
+  const display = rawPhone.trim();
+  const hasPlus = display.startsWith('+');
+  const digits = display.replace(/\D/g, '');
+
+  if (!digits) {
+    return { display, href: '', whatsapp: '' };
+  }
+
+  let e164Digits = digits;
+  if (!hasPlus) {
+    if (digits.length === 11 && digits.startsWith('0')) {
+      e164Digits = `91${digits.slice(1)}`;
+    } else if (digits.length === 10) {
+      e164Digits = `91${digits}`;
+    }
+  }
+
+  return {
+    display,
+    href: `+${e164Digits}`,
+    whatsapp: e164Digits,
+  };
+}
+
+function parseAddressParts(rawAddress: string): { areaName: string; locationShort: string } {
+  const cleaned = rawAddress
+    .split(',')
+    .map((part) => part.replace(/\b\d{6}\b/g, '').trim())
+    .filter((part) => part.length > 0 && part.toLowerCase() !== 'india');
+
+  if (cleaned.length === 0) {
+    return { areaName: 'Local Area', locationShort: rawAddress.trim() };
+  }
+  if (cleaned.length === 1) {
+    return { areaName: cleaned[0], locationShort: cleaned[0] };
+  }
+  if (cleaned.length === 2) {
+    return { areaName: cleaned[0], locationShort: `${cleaned[0]}, ${cleaned[1]}` };
+  }
+
+  const last = cleaned[cleaned.length - 1].toLowerCase();
+  const secondLast = cleaned[cleaned.length - 2].toLowerCase();
+  // Handle Indian addresses ending like "Rohini, New Delhi, Delhi"
+  if (last === 'delhi' && secondLast.includes('delhi')) {
+    const locality = cleaned[cleaned.length - 3];
+    const city = cleaned[cleaned.length - 2];
+    return { areaName: locality, locationShort: `${locality}, ${city}` };
+  }
+
+  const city = cleaned[cleaned.length - 2];
+  const state = cleaned[cleaned.length - 1];
+  return { areaName: city, locationShort: `${city}, ${state}` };
+}
+
+const rawBusiness = businessData as BusinessJson;
+const businessName = rawBusiness.name.trim();
+const address = rawBusiness.address.trim();
+const phone = normalizePhone(rawBusiness.phone);
+const { areaName, locationShort } = parseAddressParts(address);
+const encodedAddress = encodeURIComponent(address);
+const tagline = rawBusiness.tagline?.trim() || 'Your Health, Our Priority.';
+const email = rawBusiness.email?.trim() || '';
+const websiteUrl = rawBusiness.websiteUrl?.trim() || '';
+
+const hours: HoursRow[] = [
+  { days: 'Monday – Saturday', time: '8:30 AM – 9:30 PM' },
+  { days: 'Sunday', time: '9:30 AM – 7:00 PM' },
+];
 
 export const pharmacyConfig: PharmacyConfig = {
   isDemoMode: false,
 
-  businessName: 'Ganpati medicos',
-  shortName: 'Ganpati medicos',
-  tagline: 'Your Health, Our Priority.',
+  businessName,
+  shortName: businessName,
+  tagline,
   establishedNote: 'Independent Neighbourhood Pharmacy',
-  footerDescription:
-    'A clean, trustworthy independent pharmacy committed to everyday healthcare essentials, courteous guidance, and convenient local assistance for families in Rohini.',
+  footerDescription: `A clean, trustworthy independent pharmacy committed to everyday healthcare essentials, courteous guidance, and convenient local assistance for families in ${areaName}.`,
 
-  // Leave blank to avoid fake URLs. After deployment, set your real domain here
-  // or let the QR section auto-read the live public origin when hosted online.
-  websiteUrl: '',
+  websiteUrl,
 
   theme: {
     navy: '#0B1F3A',
@@ -157,20 +218,17 @@ export const pharmacyConfig: PharmacyConfig = {
     tealTint: '#ECF6F6',
   },
 
-  locationShort: 'Rohini, New Delhi, India',
-  address: 'Shop No, 1269 & 1270, Block L, Rohini, New Delhi, Delhi, 110083',
-  phoneDisplay: '088002 53696',
-  phoneHref: '+918800253696',
-  whatsappNumber: '918800253696',
-  whatsappPrefill:
-    'Hello Ganpati medicos	, I would like to enquire about pharmacy hours and healthcare essentials.',
-  email: 'info@aarogyamedical.example',
+  areaName,
+  locationShort,
+  address,
+  phoneDisplay: phone.display,
+  phoneHref: phone.href,
+  whatsappNumber: phone.whatsapp,
+  whatsappPrefill: `Hello ${businessName}, I would like to enquire about pharmacy hours and healthcare essentials.`,
+  email,
 
-  hours: [
-    { days: 'Monday – Saturday', time: '8:30 AM – 9:30 PM' },
-    { days: 'Sunday', time: '9:30 AM – 7:00 PM' },
-  ],
-  hoursSummary: 'Open Daily • Mon–Sat: 8:30 AM – 9:30 PM',
+  hours,
+  hoursSummary: `Open Daily • Mon–Sat: ${hours[0].time}`,
 
   regulatoryInfo: {
     drugLicenceNumber: 'TO BE UPDATED [Retail Drug Licence No.]',
@@ -181,29 +239,27 @@ export const pharmacyConfig: PharmacyConfig = {
   },
 
   maps: {
-    embedUrl:
-      'https://maps.google.com/maps?q=Shop%20No%201269%20%26%201270%2C%20Block%20L%2C%20Rohini%2C%20New%20Delhi%2C%20Delhi%20110083&t=&z=15&ie=UTF8&iwloc=&output=embed',
-    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Shop%20No%201269%20%26%201270%2C%20Block%20L%2C%20Rohini%2C%20New%20Delhi%2C%20Delhi%20110083',
-    label: 'Rohini, New Delhi',
+    embedUrl: `https://maps.google.com/maps?q=${encodedAddress}&t=&z=15&ie=UTF8&iwloc=&output=embed`,
+    directionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`,
+    label: locationShort,
   },
 
   hero: {
-    eyebrow: 'Neighbourhood Pharmacy • Rohini',
+    eyebrow: `Neighbourhood Pharmacy • ${areaName}`,
     heading: 'Your Trusted Neighbourhood Pharmacy',
     description:
       'Your health deserves the best care. Discover quality healthcare essentials, friendly assistance and convenient pharmacy services for your entire family.',
     primaryCta: 'Contact Our Pharmacy',
     secondaryCta: 'WhatsApp Us',
-    imageAlt:
-      'Friendly Indian pharmacist standing at the clean modern counter of Ganpati medicos	',
+    imageAlt: `Friendly Indian pharmacist standing at the clean modern counter of ${businessName}`,
   },
 
   about: {
     eyebrow: 'About Our Pharmacy',
     heading: 'Your Health Is Our Priority',
     paragraphs: [
-      'Ganpati medicos	 is presented here as a welcoming, neighbourhood medical store built around dependable care and human connection. Unlike impersonal online platforms, a local pharmacy knows its community, listens patiently, and offers approachable day-to-day support.',
-      'From everyday healthcare essentials and wellness supplements to personal care staples and home monitoring devices, our clean, well-organized store environment is designed to make every visit calm, clear, and convenient for families across Rohini.',
+      `${businessName} is a welcoming, neighbourhood medical store built around dependable care and human connection. Unlike impersonal online platforms, a local pharmacy knows its community, listens patiently, and offers approachable day-to-day support.`,
+      `From everyday healthcare essentials and wellness supplements to personal care staples and home monitoring devices, our clean, well-organized store environment is designed to make every visit calm, clear, and convenient for families across ${areaName}.`,
     ],
     highlights: [
       {
@@ -219,8 +275,7 @@ export const pharmacyConfig: PharmacyConfig = {
         detail: 'Simple phone and WhatsApp communication to check store hours and item availability.',
       },
     ],
-    imageAlt:
-      'Pharmacist warmly assisting a customer across the clean consultation counter of Ganpati medicos	',
+    imageAlt: `Pharmacist warmly assisting a customer across the clean consultation counter of ${businessName}`,
   },
 
   servicesHeading: 'Healthcare Services You Can Trust',
@@ -276,6 +331,7 @@ export const pharmacyConfig: PharmacyConfig = {
   whyChooseUsHeading: 'Why Customers Choose Us',
   whyChooseUsSubheading:
     'Practical everyday strengths that make visiting a local independent pharmacy reassuring and effortless.',
+  whyChooseUsImageAlt: `Clean modern interior aisle and dispensing counter at ${businessName}`,
   whyChooseUs: [
     {
       id: 'customer-focused',
@@ -286,7 +342,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'convenient-location',
       title: 'Convenient Location',
-      description: 'Easy neighbourhood access in Rohini with straightforward directions on Google Maps.',
+      description: `Easy neighbourhood access in ${areaName} with straightforward directions on Google Maps.`,
       icon: 'map-pin',
     },
     {
@@ -304,7 +360,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'easy-communication',
       title: 'Easy Communication',
-      description: 'Reach out directly via phone call, WhatsApp message, or email for quick store enquiries.',
+      description: 'Reach out directly via phone call or WhatsApp message for quick store enquiries.',
       icon: 'message-circle',
     },
     {
@@ -324,7 +380,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-1',
       name: 'Rajesh Sharma',
-      area: 'Rohini',
+      area: areaName,
       rating: 5,
       quote:
         'A very neat and well-maintained medical store. The staff listens patiently and explains everything politely whenever I stop by for my parents’ healthcare essentials.',
@@ -332,7 +388,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-2',
       name: 'Meenakshi Gupta',
-      area: 'Rohini',
+      area: areaName,
       rating: 5,
       quote:
         'Convenient location and courteous service every time. Being able to check store timings and ask a quick question on WhatsApp before visiting saves so much time.',
@@ -340,7 +396,7 @@ export const pharmacyConfig: PharmacyConfig = {
     {
       id: 'review-3',
       name: 'Vikramjit Singh',
-      area: 'Sultanpuri',
+      area: areaName,
       rating: 5,
       quote:
         'Clean counters, calm atmosphere, and genuinely helpful counter assistance. It feels refreshing to visit an organized neighbourhood pharmacy that treats customers with respect.',

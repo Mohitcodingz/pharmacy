@@ -197,7 +197,7 @@ export function PharmacyInfo() {
             </div>
 
             <p className="mt-4 max-w-[16rem] truncate text-[11px] font-medium text-teal-200/90">
-              {liveUrl ?? 'Set websiteUrl in pharmacyConfig.ts or host live'}
+              {liveUrl ?? 'Add websiteUrl in business.json or host live'}
             </p>
           </div>
         </div>

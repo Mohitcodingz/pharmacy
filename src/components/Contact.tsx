@@ -66,21 +66,23 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Email */}
-              <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ECF6F6] text-[#0D7A7E]">
-                  <Mail className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-display text-sm font-bold text-[#0B1F3A]">Email Address</h3>
-                  <a
-                    href={getEmailUrl()}
-                    className="mt-1 inline-block break-all text-[0.95rem] font-medium text-[#0D7A7E] transition-colors hover:text-[#0B1F3A]"
-                  >
-                    {pharmacyConfig.email}
-                  </a>
+              {/* Email (shown automatically when added in business.json) */}
+              {pharmacyConfig.email && (
+                <div className="flex items-start gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ECF6F6] text-[#0D7A7E]">
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-sm font-bold text-[#0B1F3A]">Email Address</h3>
+                    <a
+                      href={getEmailUrl()}
+                      className="mt-1 inline-block break-all text-[0.95rem] font-medium text-[#0D7A7E] transition-colors hover:text-[#0B1F3A]"
+                    >
+                      {pharmacyConfig.email}
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Opening Hours */}
               <div className="flex items-start gap-4">
